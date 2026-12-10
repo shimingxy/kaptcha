@@ -13,7 +13,7 @@ public class ConfigHelper {
         Color color;
         if ("".equals(paramValue) || paramValue == null) {
             color = defaultColor;
-        } else if (paramValue.indexOf(",") > 0) {
+        } else if (paramValue.contains(",")) {
             color = createColorFromCommaSeparatedValues(paramName, paramValue);
         } else {
             color = createColorFromFieldValue(paramName, paramValue);
@@ -71,13 +71,15 @@ public class ConfigHelper {
             instance = defaultInstance;
         } else {
             try {
-                instance = Class.forName(paramValue).newInstance();
+                instance = Class.forName(paramValue).getDeclaredConstructor().newInstance();
             } catch (IllegalAccessException iae) {
                 throw new ConfigException(paramName, paramValue, iae);
             } catch (ClassNotFoundException cnfe) {
                 throw new ConfigException(paramName, paramValue, cnfe);
             } catch (InstantiationException ie) {
                 throw new ConfigException(paramName, paramValue, ie);
+            } catch (Exception e) {
+                throw new ConfigException(paramName, paramValue, e);
             }
         }
 
