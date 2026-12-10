@@ -10,6 +10,7 @@
     <!--modules -->
     <modules>
         <module>kaptcha</module>
+        <module>kaptcha-servlet</module>
     </modules>
  
     <properties>
@@ -89,18 +90,14 @@
     </repositories>
     
     <dependencies>
-        <!-- https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
-        <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <version>${servlet-api.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
+    	<!-- Source: https://mvnrepository.com/artifact/com.jhlabs/filters -->
+    	<!-- code https://github.com/mozhuwanjieDEV/jhlabs-->
+		<dependency>
 		    <groupId>com.jhlabs</groupId>
 		    <artifactId>filters</artifactId>
 		    <version>2.0.235-1</version>
 		</dependency>
+        
         <!-- https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -203,7 +200,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- GPG -->
+            <!-- GPG 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-gpg-plugin</artifactId>
@@ -226,7 +223,7 @@
                 <configuration>
                     <publishingServerId>central</publishingServerId>
                 </configuration>
-            </plugin>
+            </plugin>-->
         </plugins>
     </build>                
 </project>

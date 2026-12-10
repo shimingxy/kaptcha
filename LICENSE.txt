@@ -1,4 +1,7 @@
 kaptcha - A kaptcha generation engine.
+Copyright (C) https://github.com/penggle/kaptcha
+
+kaptcha - A kaptcha generation engine.
 Copyright (C) 2008 http://code.google.com/p/kaptcha/
 
 Original Copyright (C) 2005 keesjanvoogd at users.sourceforge.net
