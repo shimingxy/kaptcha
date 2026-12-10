@@ -1,6 +1,10 @@
-/bin
-/build
-/.classpath
-/.project
-/.settings
-/.gradle
+*/bin
+*/build
+*/.classpath
+*/.project
+.settings
+*/.settings
+*/.settings/*
+*/.gradle
+*/target
+.project
